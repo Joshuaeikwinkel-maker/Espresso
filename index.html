@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#6f4e37">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232b1e16'/%3E%3Ccircle cx='64' cy='64' r='44' fill='%236f4e37' opacity='0.28'/%3E%3Cpath d='M32 52h52v26c0 14.36-11.64 26-26 26s-26-11.64-26-26V52z' fill='%23f5efe9'/%3E%3Cpath d='M84 58h8c7.73 0 14 6.27 14 14s-6.27 14-14 14h-8' fill='none' stroke='%23f5efe9' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='26' y='100' width='64' height='8' rx='4' fill='%23d4a373'/%3E%3Cpath d='M48 36c0-6 6-6 6-12M62 36c0-6 6-6 6-12M76 36c0-6 6-6 6-12' fill='none' stroke='%23d4a373' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232b1e16'/%3E%3Cpath d='M45 73h73v36c0 20.16-16.34 36.5-36.5 36.5S45 129.16 45 109V73z' fill='%23f5efe9'/%3E%3Cpath d='M118 82h11c10.77 0 19.5 8.73 19.5 19.5S139.77 121 129 121h-11' fill='none' stroke='%23f5efe9' stroke-width='9' stroke-linecap='round'/%3E%3Crect x='36' y='142' width='91' height='11' rx='5.5' fill='%23d4a373'/%3E%3Cpath d='M68 50c0-8 8-8 8-16M88 50c0-8 8-8 8-16M108 50c0-8 8-8 8-16' fill='none' stroke='%23d4a373' stroke-width='6.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
@@ -97,9 +98,9 @@
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 13px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s, transform 0.1s;
@@ -138,12 +139,6 @@
       gap: 8px;
     }
 
-    .subtle {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin: 0 0 12px;
-    }
-
     .device-grid {
       display: grid;
       gap: 12px;
@@ -177,12 +172,6 @@
       font-weight: 800;
     }
 
-    .device-meta p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
     .btn {
       appearance: none;
       border: 1px solid var(--accent-dark);
@@ -198,6 +187,7 @@
       justify-content: center;
       gap: 6px;
       transition: background 0.15s, transform 0.1s;
+      text-decoration: none;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -216,7 +206,7 @@
     }
 
     .btn-sm {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       padding: 7px 10px;
       border-radius: 10px;
     }
@@ -224,6 +214,13 @@
     .search-row {
       display: flex;
       gap: 8px;
+    }
+
+    .web-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     input[type="text"],
@@ -248,7 +245,7 @@
 
     .bean-overview {
       display: grid;
-      grid-template-columns: 118px 1fr;
+      grid-template-columns: 124px 1fr;
       gap: 14px;
       align-items: start;
     }
@@ -258,7 +255,7 @@
         grid-template-columns: 1fr;
       }
       .bag-box {
-        max-width: 160px;
+        max-width: 170px;
         margin: 0 auto;
       }
     }
@@ -362,6 +359,26 @@
       color: var(--text);
     }
 
+    .edit-steckbrief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .edit-steckbrief-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .edit-steckbrief-grid input,
+    .edit-steckbrief-grid select {
+      padding: 8px 9px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
     .factors-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -370,7 +387,7 @@
 
     .field label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 4px;
@@ -433,6 +450,15 @@
       flex-wrap: wrap;
       gap: 6px 12px;
       font-weight: 600;
+    }
+
+    .phase-reason {
+      margin: 6px 0 0;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--text);
+      line-height: 1.38;
     }
 
     .saved-list {
@@ -536,6 +562,7 @@
     }
 
     .hidden-input { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -579,7 +606,7 @@
                 </svg>
               </div>
               <div class="device-meta">
-                <h3>Gaggia Classic EVO (GaggiMate Kit)</h3>
+                <h3>Gaggia Classic EVO (GaggiMate Pro)</h3>
               </div>
             </div>
 
@@ -593,7 +620,7 @@
                 </svg>
               </div>
               <div class="device-meta">
-                <h3>DF64 Gen 2</h3>
+                <h3>DF64 Gen 2 (Red Burr)</h3>
               </div>
             </div>
 
@@ -627,11 +654,21 @@
             <input type="text" id="beanQuery" placeholder="z. B. Quijote Oh Harvey, Kolumbien Decaf, Bazzar Exquisit Gold" autocomplete="off">
             <button type="button" class="btn" id="searchBtn">Suchen</button>
           </div>
+          <div class="web-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="webSearchBtn">Röster / Web</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="imgSearchBtn">Originalbild</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="visualizerBtn">Visualizer.coffee</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="kaffeemacherBtn">Kaffeemacher</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="beanDbBtn">r/espresso DB</button>
+          </div>
           <div class="status-note" id="searchStatus"></div>
         </div>
 
         <div class="card">
-          <h2 class="card-title">Steckbrief</h2>
+          <h2 class="card-title">
+            <span>Steckbrief</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="toggleEditBeanBtn">Bearbeiten</button>
+          </h2>
           <div class="bean-overview">
             <div>
               <div class="bag-box" id="bagBox">
@@ -643,12 +680,15 @@
                 <button type="button" class="btn btn-secondary btn-sm" id="uploadPhotoBtn" style="flex:1;">Foto</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="clearPhotoBtn" title="Bild zurücksetzen">Reset</button>
               </div>
+              <div style="margin-top:6px;">
+                <input type="url" id="photoUrlInput" placeholder="Bild-URL einfügen..." style="padding:7px 8px;font-size:0.78rem;">
+              </div>
               <div class="status-note" id="photoStatus" style="margin-top:4px;font-size:0.74rem;"></div>
             </div>
 
             <div>
               <p class="bean-name-line">
-                <span id="metaName">Quijote Oh Harvey!</span>
+                <span id="metaName">Oh Harvey!</span>
                 <span class="decaf-pill" id="metaDecaf" style="display:none;">DECAF</span>
               </p>
               <p class="bean-roaster" id="metaRoaster">Quijote Kaffee</p>
@@ -667,8 +707,8 @@
                   <span class="info-val" id="metaBlend">80 % Arabica / 20 % Robusta</span>
                 </div>
                 <div class="info-item">
-                  <span class="info-label">Röstgrad</span>
-                  <span class="info-val" id="metaRoast">Dunkel</span>
+                  <span class="info-label">Röstung</span>
+                  <span class="info-val" id="metaRoast">Dunkel (85 %)</span>
                 </div>
                 <div class="info-item">
                   <span class="info-label">Aufbereitung</span>
@@ -681,13 +721,58 @@
               </div>
             </div>
           </div>
+
+          <div id="editSteckbriefPanel" class="edit-steckbrief-grid hidden">
+            <div class="field">
+              <label for="editRoaster">Rösterei</label>
+              <input type="text" id="editRoaster">
+            </div>
+            <div class="field">
+              <label for="editName">Bohnenname</label>
+              <input type="text" id="editName">
+            </div>
+            <div class="field">
+              <label for="editOrigin">Herkunftsland</label>
+              <input type="text" id="editOrigin">
+            </div>
+            <div class="field">
+              <label for="editAltitude">Höhenmeter</label>
+              <input type="text" id="editAltitude">
+            </div>
+            <div class="field">
+              <label for="editArabica">Arabica (%)</label>
+              <input type="number" id="editArabica" min="0" max="100" step="1">
+            </div>
+            <div class="field">
+              <label for="editRoastPct">Röstung (% dunkel)</label>
+              <input type="number" id="editRoastPct" min="0" max="100" step="1">
+            </div>
+            <div class="field">
+              <label for="editProcess">Aufbereitung</label>
+              <input type="text" id="editProcess">
+            </div>
+            <div class="field">
+              <label for="editDecaf">Koffein</label>
+              <select id="editDecaf">
+                <option value="no">Normal</option>
+                <option value="yes">DECAF</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="editNotes">Geschmacksnoten</label>
+              <input type="text" id="editNotes">
+            </div>
+            <div class="field full">
+              <button type="button" class="btn btn-sm btn-block" id="applyBeanEditBtn">Steckbrief übernehmen &amp; Profil anpassen</button>
+            </div>
+          </div>
         </div>
 
         <div class="card">
           <h2 class="card-title">Editierbare Brühfaktoren</h2>
           <div class="factors-grid">
             <div class="field">
-              <label for="doseIn">Gramm In (g)</label>
+              <label for="doseIn">Gramm In (Standard: 18 g)</label>
               <input type="number" id="doseIn" step="0.1" min="7" max="24" value="18">
             </div>
             <div class="field">
@@ -724,7 +809,7 @@
           </div>
           <div style="margin-top:12px; display:grid; gap:8px;">
             <button type="button" class="btn btn-block" id="saveProfileBtn">Profil speichern</button>
-            <button type="button" class="btn btn-secondary btn-block" id="exportJsonBtn">GaggiMate JSON exportieren</button>
+            <button type="button" class="btn btn-secondary btn-block" id="exportJsonBtn">GaggiMate Pro JSON exportieren</button>
           </div>
           <div class="status-note" id="exportStatus" style="margin-top:6px;"></div>
         </div>
@@ -808,6 +893,7 @@
           arabica: 80,
           robusta: 20,
           roast: 'Dunkel',
+          roastPct: 85,
           process: 'Honey & Washed',
           notes: 'Dunkle Schokolade, geröstete Nüsse, cremig',
           isDecaf: false,
@@ -831,6 +917,7 @@
           arabica: 100,
           robusta: 0,
           roast: 'Mitteldunkel',
+          roastPct: 70,
           process: 'Washed (EA Decaf)',
           notes: 'Karamell, Milchschokolade, milde Frucht',
           isDecaf: true,
@@ -854,6 +941,7 @@
           arabica: 75,
           robusta: 25,
           roast: 'Dunkel',
+          roastPct: 85,
           process: 'Washed & Natural',
           notes: 'Zartbitterschokolade, Nougat, kräftige Crema',
           isDecaf: false,
@@ -877,6 +965,7 @@
           arabica: 100,
           robusta: 0,
           roast: 'Mittel',
+          roastPct: 55,
           process: 'Natural & Washed',
           notes: 'Beeren, Kakao, Haselnuss',
           isDecaf: false,
@@ -900,6 +989,7 @@
           arabica: 100,
           robusta: 0,
           roast: 'Hell',
+          roastPct: 30,
           process: 'Washed',
           notes: 'Zitrus, Jasmin, helle Süße',
           isDecaf: false,
@@ -923,6 +1013,7 @@
           arabica: 100,
           robusta: 0,
           roast: 'Hell-Mittel',
+          roastPct: 40,
           process: 'Natural & Washed',
           notes: 'Steinfrucht, Karamell, klare Süße',
           isDecaf: false,
@@ -946,6 +1037,7 @@
           arabica: 70,
           robusta: 30,
           roast: 'Dunkel',
+          roastPct: 85,
           process: 'Washed',
           notes: 'Kakao, Mandel, würzig',
           isDecaf: false,
@@ -969,6 +1061,7 @@
           arabica: 100,
           robusta: 0,
           roast: 'Hell',
+          roastPct: 30,
           process: 'Thermal Shock Washed',
           notes: 'Kardamom, Pistazie, Vanille',
           isDecaf: false,
@@ -992,6 +1085,7 @@
           arabica: 100,
           robusta: 0,
           roast: 'Hell',
+          roastPct: 28,
           process: 'Washed',
           notes: 'Florale Noten, Pfirsich, balanciert',
           isDecaf: false,
@@ -1015,6 +1109,7 @@
           arabica: 60,
           robusta: 40,
           roast: 'Dunkel',
+          roastPct: 90,
           process: 'Natural & Washed',
           notes: 'Sehr kräftig, dunkler Kakao, dichte Crema',
           isDecaf: false,
@@ -1038,6 +1133,7 @@
           arabica: 80,
           robusta: 20,
           roast: 'Dunkel',
+          roastPct: 82,
           process: 'Natural & Washed',
           notes: 'Nussig, Schokolade, wenig Säure',
           isDecaf: false,
@@ -1061,6 +1157,7 @@
           arabica: 80,
           robusta: 20,
           roast: 'Mittel-Dunkel',
+          roastPct: 72,
           process: 'Washed & Natural',
           notes: 'Schokolade, mild-würzig, rund',
           isDecaf: false,
@@ -1095,8 +1192,27 @@
           .replace(/"/g, '&quot;');
       }
 
+      function roastLabelFromPct(pct) {
+        if (pct >= 80) return 'Dunkel';
+        if (pct >= 65) return 'Mitteldunkel';
+        if (pct >= 45) return 'Mittel';
+        if (pct >= 35) return 'Hell-Mittel';
+        return 'Hell';
+      }
+
+      function inferRoastPct(bean) {
+        if (typeof bean.roastPct === 'number') return bean.roastPct;
+        var r = String(bean.roast || '').toLowerCase();
+        if (r.indexOf('sehr dunkel') >= 0) return 92;
+        if (r.indexOf('hell-mittel') >= 0) return 40;
+        if (r.indexOf('mitteldunkel') >= 0 || r.indexOf('mittel-dunkel') >= 0) return 72;
+        if (r.indexOf('dunkel') >= 0) return 85;
+        if (r.indexOf('hell') >= 0) return 30;
+        return 55;
+      }
+
       function buildBagSvg(bean) {
-        var theme = bean.bagTheme || (bean.isDecaf ? 'decaf' : (bean.roast.toLowerCase().indexOf('dunkel') >= 0 ? 'dark' : 'warm'));
+        var theme = bean.bagTheme || (bean.isDecaf ? 'decaf' : (inferRoastPct(bean) >= 75 ? 'dark' : (inferRoastPct(bean) <= 42 ? 'light' : 'warm')));
         var palettes = {
           gold:  { bag: '#1c1815', fold: '#2e2720', label: '#c99d4a', text: '#1c1815', sub: '#f5e6c4', accent: '#e6c373' },
           dark:  { bag: '#2f241c', fold: '#433429', label: '#efe2d2', text: '#2f241c', sub: '#d4a373', accent: '#b87d4b' },
@@ -1118,9 +1234,23 @@
           '<text x="60" y="80" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="800" fill="' + p.text + '">' + roasterShort + '</text>' +
           '<text x="60" y="96" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="' + p.text + '">' + nameShort + '</text>' +
           '<line x1="38" y1="104" x2="82" y2="104" stroke="' + p.accent + '" stroke-width="2"/>' +
-          '<text x="60" y="114" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="700" fill="' + p.text + '">' + (bean.arabica) + '% A / ' + (bean.robusta) + '% R</text>' +
+          '<text x="60" y="114" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="700" fill="' + p.text + '">' + bean.arabica + '% A / ' + bean.robusta + '% R</text>' +
           '<text x="60" y="136" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="700" fill="' + p.sub + '">' + (bean.isDecaf ? 'DECAF' : escapeHtml(bean.roast).toUpperCase().slice(0, 14)) + '</text>' +
           '</svg>';
+      }
+
+      function recommendParamsFromBean(bean) {
+        var pct = inferRoastPct(bean);
+        if (bean.isDecaf) {
+          return { yield: 40, time: 28, temp: 91.5, grind: 12.0, phases: 5, peakBar: 6.8, flowCap: 1.9 };
+        }
+        if (pct <= 40) {
+          return { yield: 46, time: 31, temp: 94.0, grind: 10.8, phases: 6, peakBar: 7.4, flowCap: 2.0 };
+        }
+        if (pct >= 78) {
+          return { yield: bean.robusta >= 25 ? 34 : 35, time: 25, temp: bean.robusta >= 30 ? 88.5 : 89.5, grind: 15.2, phases: 4, peakBar: 8.5, flowCap: 2.3 };
+        }
+        return { yield: 40, time: 28, temp: 92.0, grind: 13.0, phases: 5, peakBar: 8.0, flowCap: 2.1 };
       }
 
       function findBean(query) {
@@ -1154,7 +1284,6 @@
           return JSON.parse(JSON.stringify(best));
         }
 
-        // Intelligente Heuristik für unbekannte Bohnen
         var isDecaf = /decaf|entkoff|koffeinfrei|caffeine free/.test(q);
         var isDark = /dunkel|dark|italien|napoli|crema|bar|robust|stark|classic/.test(q);
         var isLight = /hell|light|filter|omni|ethiop|aethiop|kenia|washed|floral/.test(q);
@@ -1163,18 +1292,11 @@
         var arabica = isDecaf ? 100 : (isRobusta ? 75 : 100);
         var robusta = 100 - arabica;
         var roast = isDecaf ? 'Mitteldunkel' : (isLight ? 'Hell' : (isDark ? 'Dunkel' : 'Mittel'));
+        var roastPct = isDecaf ? 70 : (isLight ? 32 : (isDark ? 85 : 55));
         var process = /natural/.test(q) ? 'Natural' : (/honey/.test(q) ? 'Honey' : (isDecaf ? 'Washed (Decaf)' : 'Washed'));
 
         var title = query.trim();
-        var temp = isDecaf ? 91.5 : (isLight ? 94.0 : (isDark ? 89.5 : 92.5));
-        var yieldOut = isDecaf ? 40 : (isLight ? 45 : (isDark ? 35 : 40));
-        var time = isDecaf ? 28 : (isLight ? 31 : (isDark ? 25 : 28));
-        var grind = isDecaf ? 12.0 : (isLight ? 11.0 : (isDark ? 15.0 : 13.0));
-        var phases = isDecaf ? 5 : (isLight ? 6 : (isDark ? 4 : 5));
-        var peakBar = isDecaf ? 6.8 : (isLight ? 7.5 : (isDark ? 8.5 : 8.0));
-        var flowCap = isDecaf ? 1.9 : (isLight ? 2.0 : (isDark ? 2.3 : 2.1));
-
-        return {
+        var beanObj = {
           id: 'custom-' + normalize(title).replace(/ /g, '-'),
           roaster: 'Individuell',
           name: title,
@@ -1183,19 +1305,52 @@
           arabica: arabica,
           robusta: robusta,
           roast: roast,
+          roastPct: roastPct,
           process: process,
           notes: isDecaf ? 'Ausgewogen, schokoladig, sanfte Extraktion' : (isLight ? 'Fruchtig, klar, süß' : (isDark ? 'Schokolade, Nuss, kräftiger Körper' : 'Ausgewogen, süß, rund')),
           isDecaf: isDecaf,
           bagTheme: isDecaf ? 'decaf' : (isDark ? 'dark' : (isLight ? 'light' : 'warm')),
-          dose: 18,
-          yield: yieldOut,
-          time: time,
-          temp: temp,
-          grind: grind,
-          phases: phases,
-          peakBar: peakBar,
-          flowCap: flowCap
+          dose: 18
         };
+        var rec = recommendParamsFromBean(beanObj);
+        beanObj.yield = rec.yield;
+        beanObj.time = rec.time;
+        beanObj.temp = rec.temp;
+        beanObj.grind = rec.grind;
+        beanObj.phases = rec.phases;
+        beanObj.peakBar = rec.peakBar;
+        beanObj.flowCap = rec.flowCap;
+        return beanObj;
+      }
+
+      function getPhaseReason(label, bean) {
+        var isLight = inferRoastPct(bean) <= 45;
+        var isDark = inferRoastPct(bean) >= 75;
+        if (label === 'Sättigung' || label === 'Pre-Infusion') {
+          if (bean.isDecaf) return 'Sanfte Durchfeuchtung bei niedrigem Druck schützt den porösen Decaf-Puck vor Channeling.';
+          if (isLight) return 'Verlängerte Vorbrühphase schließt dichte, hell geröstete Bohnen gleichmäßig auf.';
+          return 'Gleichmäßiges Befeuchten des 18-g-Pucks, damit der spätere Druckaufbau sauber ansetzt.';
+        }
+        if (label === 'Bloom / Hold') {
+          return 'Kurze Druckpause lässt CO₂ entweichen und fördert Süße sowie gleichmäßige Extraktion.';
+        }
+        if (label === 'Sanfter Aufbau') {
+          return 'Kontrollierter Anstieg zum Zieldruck verhindert ein Aufreißen des Pucks.';
+        }
+        if (label === 'Peak-Extraktion' || label === 'Druckplateau' || label === 'Druckaufbau & Peak') {
+          if (isDark) return 'Stabiler Zieldruck extrahiert Körper, Crema und schokoladige Noten bei moderater Temperatur.';
+          return 'Hauptextraktion auf Optimaldruck löst Aromen und Süße balanciert aus dem Puck.';
+        }
+        if (label === 'Früher Decline' || label === 'Balance-Decline' || label === 'Decline') {
+          return 'Abfallender Druck gleicht die sinkende Puck-Resistenz aus und reduziert Bitterstoffe.';
+        }
+        if (label === 'Finish' || label === 'Auslauf') {
+          return 'Niedriger Enddruck rundet den Espresso cremig ab und hält den Fluss bis zum Zielgewicht ruhig.';
+        }
+        if (label === 'Konstante Extraktion') {
+          return 'Klassisches, konstantes Druckprofil über den gesamten Bezug für direkten Geschmack.';
+        }
+        return 'Abgestimmt auf Röstung (' + inferRoastPct(bean) + ' %) und ' + bean.arabica + ' % Arabica / ' + bean.robusta + ' % Robusta.';
       }
 
       function computePhases(bean, dose, yieldOut, totalTime, temp, count) {
@@ -1259,7 +1414,6 @@
           }
         }
 
-        // Dauer sauber auf totalTime normalisieren
         var rawDurs = templates.map(function(t) { return Math.max(1, Math.round(t.frac * totalTime)); });
         var sumDur = rawDurs.reduce(function(a, b) { return a + b; }, 0);
         var diff = totalTime - sumDur;
@@ -1272,7 +1426,6 @@
           var t = templates[k];
           var dur = rawDurs[k];
           elapsed += dur;
-          // Pre-infusion erzeugt wenig/kein Gewicht
           var weightFrac = (k === 0 && n >= 3) ? 0.04 : ((k === 1 && n >= 5) ? 0.06 : 1);
           phases.push({
             index: k + 1,
@@ -1283,6 +1436,7 @@
             pEnd: Number(t.pEnd.toFixed(1)),
             flow: Number(t.flow.toFixed(1)),
             temp: Number((temp + t.tOff).toFixed(1)),
+            reason: getPhaseReason(t.name, bean),
             _wf: weightFrac * dur
           });
         }
@@ -1359,9 +1513,22 @@
                 '<span>Temp.: ' + p.temp + ' °C</span>' +
                 '<span>Ziel: ' + p.targetWeight + ' g</span>' +
               '</div>' +
+              '<p class="phase-reason">' + escapeHtml(p.reason) + '</p>' +
             '</div>';
         }
         list.innerHTML = html;
+      }
+
+      function fillEditInputs() {
+        document.getElementById('editRoaster').value = currentBean.roaster || '';
+        document.getElementById('editName').value = currentBean.name || '';
+        document.getElementById('editOrigin').value = currentBean.origin || '';
+        document.getElementById('editAltitude').value = currentBean.altitude || '';
+        document.getElementById('editArabica').value = currentBean.arabica;
+        document.getElementById('editRoastPct').value = inferRoastPct(currentBean);
+        document.getElementById('editProcess').value = currentBean.process || '';
+        document.getElementById('editDecaf').value = currentBean.isDecaf ? 'yes' : 'no';
+        document.getElementById('editNotes').value = currentBean.notes || '';
       }
 
       function updateSteckbriefUI() {
@@ -1370,7 +1537,7 @@
         document.getElementById('metaOrigin').textContent = currentBean.origin || 'Nicht bekannt';
         document.getElementById('metaAltitude').textContent = currentBean.altitude || 'Nicht bekannt';
         document.getElementById('metaBlend').textContent = currentBean.arabica + ' % Arabica / ' + currentBean.robusta + ' % Robusta';
-        document.getElementById('metaRoast').textContent = currentBean.roast || 'Nicht bekannt';
+        document.getElementById('metaRoast').textContent = (currentBean.roast || roastLabelFromPct(inferRoastPct(currentBean))) + ' (' + inferRoastPct(currentBean) + ' %)';
         document.getElementById('metaProcess').textContent = currentBean.process || 'Nicht bekannt';
         document.getElementById('metaNotes').textContent = currentBean.notes || 'Nicht bekannt';
         document.getElementById('metaDecaf').style.display = currentBean.isDecaf ? 'inline-block' : 'none';
@@ -1385,11 +1552,13 @@
           bagPhoto.removeAttribute('src');
           bagBox.classList.remove('has-photo');
         }
+        fillEditInputs();
       }
 
       function applyBeanToInputs(bean) {
         currentBean = bean;
         currentPhotoData = bean.photoData || null;
+        document.getElementById('photoUrlInput').value = (currentPhotoData && currentPhotoData.indexOf('http') === 0) ? currentPhotoData : '';
         document.getElementById('photoStatus').textContent = currentPhotoData ? 'Foto übernommen' : '';
         document.getElementById('doseIn').value = bean.dose || 18;
         document.getElementById('yieldOut').value = bean.yield || 36;
@@ -1426,7 +1595,7 @@
         var bean = findBean(q);
         applyBeanToInputs(bean);
         status.textContent = bean.roaster === 'Individuell'
-          ? 'Profil für "' + bean.name + '" per Barista-Logik erstellt.'
+          ? 'Profil für "' + bean.name + '" erstellt – Daten über die Buttons unten nachschlagen & über „Bearbeiten“ ergänzen.'
           : 'Gefunden: ' + bean.roaster + ' – ' + bean.name;
       }
 
@@ -1480,6 +1649,7 @@
           arabica: currentBean.arabica,
           robusta: currentBean.robusta,
           roast: currentBean.roast,
+          roastPct: inferRoastPct(currentBean),
           process: currentBean.process,
           notes: currentBean.notes,
           isDecaf: currentBean.isDecaf,
@@ -1497,9 +1667,92 @@
         saved.unshift(record);
         safeStorage.set(STORAGE_KEY, saved);
         updateSavedBadge();
-        var status = document.getElementById('searchStatus');
-        status.textContent = 'Profil "' + record.name + '" gespeichert.';
+        document.getElementById('searchStatus').textContent = 'Profil "' + record.name + '" gespeichert.';
         window.renderSavedProfiles();
+      }
+
+      function buildGaggiMateJson(bean, dose, yieldOut, totalTime, temp, count) {
+        var phases = computePhases(bean, dose, yieldOut, totalTime, temp, count);
+        var gmPhases = [];
+        var n = phases.length;
+
+        for (var i = 0; i < n; i++) {
+          var p = phases[i];
+          var isPre = (n >= 2 && i === 0) || (n >= 4 && i === 1 && p.pEnd <= 3.0);
+          var isLast = (i === n - 1);
+          var transitionType = (p.pStart === p.pEnd || isPre) ? 'instant' : 'linear';
+          var transitionDur = transitionType === 'linear' ? Math.max(1, Math.min(p.duration, Math.round(p.duration * 0.7))) : 0;
+
+          var targets = [];
+          if (isLast) {
+            targets.push({
+              type: 'volumetric',
+              operator: 'gte',
+              value: Number(yieldOut.toFixed(1))
+            });
+          }
+
+          gmPhases.push({
+            name: p.name,
+            phase: isPre ? 'preinfusion' : 'brew',
+            valve: 1,
+            duration: p.duration,
+            temperature: 0,
+            transition: {
+              type: transitionType,
+              duration: transitionDur,
+              adaptive: true
+            },
+            pump: {
+              target: 'pressure',
+              pressure: p.pEnd,
+              flow: 0
+            },
+            targets: targets
+          });
+        }
+
+        var label = (bean.roaster && bean.roaster !== 'Individuell')
+          ? bean.roaster + ' ' + bean.name
+          : bean.name;
+
+        var descParts = [
+          dose + 'g In -> ' + yieldOut + 'g Out in ~' + totalTime + 's',
+          bean.arabica + '% Arabica / ' + bean.robusta + '% Robusta',
+          'Röstung: ' + (bean.roast || 'Mittel') + ' (' + inferRoastPct(bean) + '%)'
+        ];
+        if (bean.isDecaf) descParts.push('DECAF');
+        if (bean.grind !== undefined && bean.grind !== null) descParts.push('DF64 Gen 2 Red Burr: ' + bean.grind);
+
+        return {
+          label: label,
+          type: 'pro',
+          description: descParts.join(' | '),
+          temperature: Number(temp.toFixed(1)),
+          phases: gmPhases
+        };
+      }
+
+      function downloadGaggiMateJson(bean, dose, yieldOut, totalTime, temp, count) {
+        var profile = buildGaggiMateJson(bean, dose, yieldOut, totalTime, temp, count);
+        var jsonStr = JSON.stringify(profile, null, 2);
+        var safeName = normalize(profile.label).replace(/ /g, '-') || 'espresso-profil';
+        var fileName = safeName + '-gaggimate.json';
+
+        var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+
+        var statusEl = document.getElementById('exportStatus');
+        if (statusEl) {
+          statusEl.textContent = 'Exportiert: ' + fileName + ' (im GaggiMate Web-UI unter Profiles → Import hochladen)';
+        }
       }
 
       window.renderSavedProfiles = function() {
@@ -1600,10 +1853,99 @@
         }
       };
 
+      function getSearchQueryText() {
+        return (document.getElementById('beanQuery').value || (currentBean.roaster !== 'Individuell' ? currentBean.roaster + ' ' : '') + currentBean.name || '').trim();
+      }
+
       // Event-Bindings
       document.getElementById('searchBtn').addEventListener('click', handleSearch);
       document.getElementById('beanQuery').addEventListener('keydown', function(e) {
         if (e.key === 'Enter') handleSearch();
+      });
+
+      document.getElementById('webSearchBtn').addEventListener('click', function() {
+        var q = getSearchQueryText();
+        if (!q) return;
+        window.open('https://www.google.com/search?q=' + encodeURIComponent(q + ' Espresso Bohne Herkunft Höhenmeter Röstgrad Arabica Robusta'), '_blank');
+      });
+
+      document.getElementById('imgSearchBtn').addEventListener('click', function() {
+        var q = getSearchQueryText();
+        if (!q) return;
+        window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q + ' Kaffee Verpackung'), '_blank');
+      });
+
+      document.getElementById('visualizerBtn').addEventListener('click', function() {
+        var q = getSearchQueryText();
+        window.open('https://visualizer.coffee/community?bean_type=' + encodeURIComponent(q), '_blank');
+      });
+
+      document.getElementById('kaffeemacherBtn').addEventListener('click', function() {
+        var q = getSearchQueryText();
+        window.open('https://www.google.com/search?q=' + encodeURIComponent('site:kaffeemacher.de ' + q), '_blank');
+      });
+
+      document.getElementById('beanDbBtn').addEventListener('click', function() {
+        window.open('https://bean-and-brew.pages.dev/', '_blank');
+      });
+
+      document.getElementById('toggleEditBeanBtn').addEventListener('click', function() {
+        var panel = document.getElementById('editSteckbriefPanel');
+        var isHidden = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        this.textContent = isHidden ? 'Schließen' : 'Bearbeiten';
+        if (isHidden) fillEditInputs();
+      });
+
+      document.getElementById('applyBeanEditBtn').addEventListener('click', function() {
+        var arabica = Math.max(0, Math.min(100, parseInt(document.getElementById('editArabica').value, 10) || 0));
+        var roastPct = Math.max(0, Math.min(100, parseInt(document.getElementById('editRoastPct').value, 10) || 55));
+        currentBean.roaster = (document.getElementById('editRoaster').value || 'Individuell').trim();
+        currentBean.name = (document.getElementById('editName').value || currentBean.name).trim();
+        currentBean.origin = (document.getElementById('editOrigin').value || 'Nicht bekannt').trim();
+        currentBean.altitude = (document.getElementById('editAltitude').value || 'Nicht bekannt').trim();
+        currentBean.arabica = arabica;
+        currentBean.robusta = 100 - arabica;
+        currentBean.roastPct = roastPct;
+        currentBean.roast = roastLabelFromPct(roastPct);
+        currentBean.process = (document.getElementById('editProcess').value || 'Nicht bekannt').trim();
+        currentBean.isDecaf = document.getElementById('editDecaf').value === 'yes';
+        currentBean.notes = (document.getElementById('editNotes').value || 'Nicht bekannt').trim();
+        currentBean.bagTheme = currentBean.isDecaf ? 'decaf' : (roastPct >= 75 ? 'dark' : (roastPct <= 42 ? 'light' : 'warm'));
+
+        var rec = recommendParamsFromBean(currentBean);
+        currentBean.peakBar = rec.peakBar;
+        currentBean.flowCap = rec.flowCap;
+        document.getElementById('yieldOut').value = rec.yield;
+        document.getElementById('brewTime').value = rec.time;
+        document.getElementById('brewTemp').value = rec.temp;
+        document.getElementById('grindSize').value = rec.grind;
+        document.getElementById('phaseCount').value = String(rec.phases);
+
+        updateSteckbriefUI();
+        recalcProfile();
+        document.getElementById('editSteckbriefPanel').classList.add('hidden');
+        document.getElementById('toggleEditBeanBtn').textContent = 'Bearbeiten';
+        document.getElementById('searchStatus').textContent = 'Steckbrief übernommen & Brühprofil neu berechnet.';
+      });
+
+      document.getElementById('photoUrlInput').addEventListener('change', function() {
+        var url = (this.value || '').trim();
+        if (!url) return;
+        if (url.indexOf('http://') === 0 || url.indexOf('https://') === 0) {
+          currentPhotoData = url;
+          document.getElementById('photoStatus').textContent = 'Bild-URL übernommen';
+          updateSteckbriefUI();
+        } else {
+          document.getElementById('photoStatus').textContent = 'Bitte gültige http(s)-URL eingeben';
+        }
+      });
+
+      document.getElementById('bagPhoto').addEventListener('error', function() {
+        if (currentPhotoData && currentPhotoData.indexOf('http') === 0) {
+          document.getElementById('photoStatus').textContent = 'Bild konnte nicht geladen werden (Fallback aktiv)';
+          document.getElementById('bagBox').classList.remove('has-photo');
+        }
       });
 
       var inputs = ['doseIn', 'yieldOut', 'brewTime', 'brewTemp', 'phaseCount'];
@@ -1623,6 +1965,7 @@
         if (!file) return;
         compressPhoto(file, function(dataUrl) {
           currentPhotoData = dataUrl;
+          document.getElementById('photoUrlInput').value = '';
           document.getElementById('photoStatus').textContent = 'Foto übernommen';
           updateSteckbriefUI();
         });
@@ -1631,93 +1974,10 @@
       document.getElementById('clearPhotoBtn').addEventListener('click', function() {
         currentPhotoData = null;
         document.getElementById('photoFile').value = '';
+        document.getElementById('photoUrlInput').value = '';
         document.getElementById('photoStatus').textContent = '';
         updateSteckbriefUI();
       });
-
-      function buildGaggiMateJson(bean, dose, yieldOut, totalTime, temp, count) {
-        var phases = computePhases(bean, dose, yieldOut, totalTime, temp, count);
-        var gmPhases = [];
-        var n = phases.length;
-
-        for (var i = 0; i < n; i++) {
-          var p = phases[i];
-          var isPre = (n >= 2 && i === 0) || (n >= 4 && i === 1 && p.pEnd <= 3.0);
-          var isLast = (i === n - 1);
-          var transitionType = (p.pStart === p.pEnd || isPre) ? 'instant' : 'linear';
-          var transitionDur = transitionType === 'linear' ? Math.max(1, Math.min(p.duration, Math.round(p.duration * 0.7))) : 0;
-
-          var targets = [];
-          if (isLast) {
-            targets.push({
-              type: 'volumetric',
-              operator: 'gte',
-              value: Number(yieldOut.toFixed(1))
-            });
-          }
-
-          gmPhases.push({
-            name: p.name,
-            phase: isPre ? 'preinfusion' : 'brew',
-            valve: 1,
-            duration: p.duration,
-            temperature: 0,
-            transition: {
-              type: transitionType,
-              duration: transitionDur,
-              adaptive: true
-            },
-            pump: {
-              target: 'pressure',
-              pressure: p.pEnd,
-              flow: 0
-            },
-            targets: targets
-          });
-        }
-
-        var label = (bean.roaster && bean.roaster !== 'Individuell')
-          ? bean.roaster + ' ' + bean.name
-          : bean.name;
-
-        var descParts = [
-          dose + 'g In -> ' + yieldOut + 'g Out in ~' + totalTime + 's',
-          bean.arabica + '% Arabica / ' + bean.robusta + '% Robusta',
-          'Röstgrad: ' + (bean.roast || 'Nicht bekannt')
-        ];
-        if (bean.isDecaf) descParts.push('DECAF');
-        if (bean.grind !== undefined && bean.grind !== null) descParts.push('DF64 Gen 2: ' + bean.grind);
-
-        return {
-          label: label,
-          type: 'pro',
-          description: descParts.join(' | '),
-          temperature: Number(temp.toFixed(1)),
-          phases: gmPhases
-        };
-      }
-
-      function downloadGaggiMateJson(bean, dose, yieldOut, totalTime, temp, count) {
-        var profile = buildGaggiMateJson(bean, dose, yieldOut, totalTime, temp, count);
-        var jsonStr = JSON.stringify(profile, null, 2);
-        var safeName = normalize(profile.label).replace(/ /g, '-') || 'espresso-profil';
-        var fileName = safeName + '-gaggimate.json';
-
-        var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-
-        var statusEl = document.getElementById('exportStatus');
-        if (statusEl) {
-          statusEl.textContent = 'Exportiert: ' + fileName + ' (im GaggiMate Web-UI unter Profiles → Import hochladen)';
-        }
-      }
 
       document.getElementById('exportJsonBtn').addEventListener('click', function() {
         var dose = parseFloat(document.getElementById('doseIn').value) || 18;
@@ -1731,7 +1991,6 @@
         downloadGaggiMateJson(beanCopy, dose, yieldOut, totalTime, temp, count);
       });
 
-      // Fallback-Event-Listener für Reiter
       ['start', 'bean', 'saved'].forEach(function(tab) {
         var btn = document.getElementById('tab-btn-' + tab);
         if (btn) {
@@ -1739,7 +1998,6 @@
         }
       });
 
-      // Initialisierung
       applyBeanToInputs(currentBean);
       updateSavedBadge();
       window.renderSavedProfiles();
